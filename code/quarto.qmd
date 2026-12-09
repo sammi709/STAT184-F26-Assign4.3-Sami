@@ -1,0 +1,132 @@
+---
+title: "Sami Q"
+author: "Sami,Juju"
+editor: visual
+date: 2026-11-19
+format: pdf
+toc: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: load-data
+
+
+#load the ggplot2 package
+library(ggplot2) 
+
+#load the diamonds dataset
+```
+
+------------------------------------------------------------------------
+
+---# Introduction
+
+For this assignment, I used the diamonds dataset from the ggplot2 package, which I have worked with in a previous assignment. The dataset includes information about different diamonds, such as their carat weight, price, cut, color, and clarity. I wanted to look at how the weight of a diamond relates to its price and whether the quality of the cut makes a difference.
+
+## About the Dataset
+
+The diamonds dataset contains `r nrow(diamonds)` observations. Each observation represents a diamond with different characteristics. For this analysis, I mainly focused on **carat weight**, *price*, and cut.
+
+------------------------------------------------------------------------
+
+```         
+![An assortment of cut and polished diamonds.](Assortmant_of_diamonds.jpg){width=65%}
+```
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+#| label: explore-diamonds
+
+#Display the first six rows
+head(diamonds) 
+
+#Check the number of rows and columns
+dim(diamonds)
+
+#Display summary statistics
+summary(diamonds)
+
+
+```
+
+```         
+# Data Visualization
+
+The scatterplot in @fig-diamonds-scatterplot shows the relationship between a diamond's carat weight and its price. Each point represents a diamond, and the different colors show the diamond's cut.
+```
+
+You can add options to executable code like this
+
+```{r}
+#| label: fig-diamonds-scatterplot
+#| echo: true
+#| fig-cap: "Relationship Between Diamond Carat Weight and Price by Cut"
+#| fig-alt: "Scatterplot showing diamond carat weight on the horizontal axis and price in US dollars on the vertical axis. Points are colored by diamond cut. Prices generally increase as carat weight increases, with variation among diamonds of similar weights."
+#| fig-width: 8
+#| fig-height: 5
+#| out-width: "90%"
+#| fig-pos: "H"
+
+# Create a scatterplot comparing diamond carat and price
+ggplot(diamonds, aes(x = carat, y = price, color = cut)) +
+  geom_point(alpha = 0.5) +
+  labs(
+    x = "Carat Weight",
+    y = "Price (USD)",
+    color = "Diamond Cut"
+  ) +
+  theme_minimal()
+
+```
+
+The `echo: false` option disables the printing of code (only output is displayed).
+
+```         
+## What the Graph Shows
+
+As shown in @fig-diamonds-scatterplot,diamonds with higher carat weights generally have higher prices. However, diamonds with similar carat weights can still have different prices. This suggests that carat weight is important, but other characteristics, such as cut, may also influence the price.
+```
+
+```         
+# Conclusion
+
+Overall, this analysis helped me understand how diamond characteristics relate to price. The graph showed that heavier diamonds generally cost more, although price can vary even among diamonds with similar weights. This dataset is useful because it shows how different factors can be related to the price of a product.
+```
+
+# References
+
+Gemsparkdiamonds. (2016). *Assortment of diamonds* \[Photograph\]. Wikimedia Commons. <https://commons.wikimedia.org/wiki/File:Assortment_of_diamonds.jpg>
+
+Image licensed under Creative Commons Attribution-ShareAlike 4.0: <https://creativecommons.org/licenses/by-sa/4.0/>
+
+# Code Appendix
+
+The following code was used to analyze the diamonds dataset and create the scatterplot.
+
+```{r}
+#| label: appendix-code
+#| echo: true
+#| eval: false
+
+library(ggplot2)
+data(diamonds)
+
+head(diamonds)
+dim(diamonds)
+summary(diamonds)
+
+ggplot(diamonds, aes(carat, price, color = cut)) +
+  geom_point(alpha = 0.5) +
+  theme_minimal()
+```
